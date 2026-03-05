@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { I18nProvider } from "@/i18n";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-
-const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "HiClaw - Open Source Agent Team System",
@@ -25,6 +22,11 @@ export const metadata: Metadata = {
       "Let multiple AI Agents collaborate in Matrix rooms. 让多个 AI Agent 在 Matrix 房间中协作。",
     type: "website",
   },
+  icons: {
+    icon: "/favicon.png",
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
+  },
 };
 
 export default function RootLayout({
@@ -34,7 +36,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+      <body>
         <I18nProvider>
           <Navbar />
           <main>{children}</main>
